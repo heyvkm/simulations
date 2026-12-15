@@ -72,6 +72,9 @@ $('turnOn').onclick = () => {
   pickLambda();
   st.on = true;
   $('rangeBox').classList.remove('hidden');
+  $('liveCard').classList.remove('hidden');
+  $('resultsCard').classList.remove('hidden');
+  drawGraph();
   $('addObs').disabled = false;
   $('colorSel').disabled = true;
   ['laserBtn', 'gratingBtn', 'screenBtn', 'turnOn'].forEach(i => $(i).disabled = true);
@@ -83,7 +86,7 @@ $('resetBtn').onclick = () => {
   Object.assign(st, { laser: false, grating: false, screen: false, on: false, L: 20, obs: [], revealed: false, hoverCm: null });
   ['laserBtn', 'gratingBtn', 'screenBtn'].forEach(i => { $(i).disabled = false; $(i).classList.remove('on'); });
   $('turnOn').disabled = true; $('addObs').disabled = true; $('colorSel').disabled = false;
-  $('rangeBox').classList.add('hidden'); $('distance').value = 20; $('revealOut').textContent = '';
+  $('rangeBox').classList.add('hidden'); $('liveCard').classList.add('hidden'); $('resultsCard').classList.add('hidden'); $('distance').value = 20; $('revealOut').textContent = '';
   $('rdColor').textContent = '–'; renderTable(); say('>> Simulator Reset. Add the components again.');
   updateSteps(); refresh();
 };
