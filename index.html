@@ -1,99 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Determining Wavelength Using Diffraction Grating</title>
-    <link rel="stylesheet" href="./css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determining Wavelength Using Diffraction Grating</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/main.css">
 </head>
-
 <body>
-    <div class="container">
-        <div class="header">Determining Wavelength Using Diffraction Grating</div>
-        <div class="experiment-area">
-            <div class="display-area" id="displayArea">
-                <div class="screen-overlay" id="diffractionScreen">
-                    <div class="dot" id="dot1"></div>
-                    <div class="dot" id="dot2"></div>
-                    <div class="dot" id="dot3"></div>
-                    <div class="dot" id="dot4"></div>
-                    <div class="dot" id="dot5"></div>
-                </div>
-                <!-- Base line for alignment -->
-                <div id="base-line"></div>
+<div class="container">
+<header class="header">
+  <h1>Determining Wavelength Using Diffraction Grating</h1>
+  <div class="header-actions">
+    <button id="helpBtn" type="button">Procedure</button>
+    <button id="themeBtn" type="button" title="Toggle light/dark theme">◐ Theme</button>
+  </div>
+</header>
 
-                <img id="laser" src="./images/laser-image.png" alt="Laser Source">
-                <img id="grating" src="./images/grating-image.png" alt="Diffraction Grating">
-                <img id="grating" src="./images/grating-image1.png" alt="Diffraction Grating">
-                <img id="screen" src="./images/screen-image.png" alt="Screen">
-
-                <!-- Procedure Info Button -->
-                <div id="procedureToggle">
-                    <span class="info-icon">!</span>
-                    <span class="info-label">Procedure (Simulation Working)</span>
-                </div>
-
-                <!-- Procedure Content -->
-                <div id="procedureBox">
-                    <h4>Procedure (Simulation Working)</h4>
-                    <ol>
-                        <li>Click on <b>Laser Source</b> button to add the laser in the experimental setup.</li>
-                        <li>Click on <b>Grating</b> button to place the diffraction grating between laser and screen.</li>
-                        <li>Click on <b>Screen</b> button to add the observation screen.</li>
-                        <li>After adding Laser, Grating, and Screen, click on <b>Turn On</b> to start the simulation.</li>
-                        <li>A diffraction pattern consisting of a central maximum and higher order maxima appears on the screen.</li>
-                        <li>Adjust the distance between the screen and grating using the slider provided.</li>
-                        <li>Note the distances between the central (0th order) maximum and <b>S₁</b> (first order) and <b>S₂</b> (second order) maxima.</li>
-                        <li>Click on <b>Add Observation</b> to record the readings in the observation table.</li>
-                        <li>Change the distance and repeat the above steps to take multiple readings.</li>
-                    </ol>
-                </div>
-
-            </div>
-            <div class="controls">
-                <button id="laserBtn" onclick="toggleLaser()">Laser Source</button>
-                <button id="gratingBtn" onclick="toggleGrating()">Grating</button>
-                <button id="screenBtn" onclick="toggleScreen()">Screen</button>
-                <button class="start" id="turnOn" onclick="startSimulation()" disabled>Turn On</button>
-                <button class="reset" onclick="resetSimulation()">Reset All</button>
-                <div class="range-container" id="range-container">
-                    <label for="distance">Adjust Distance Between Screen and Grating (0-40 cm):</label>
-                    <input type="range" id="distance" min="0" max="40" value="5">
-                    <span id="distance-value">5 cm</span>
-                </div>
-            </div>
-        </div>
-        <div class="message-box" id="message">>> Simulator Stopped</div>
-
-
-        <!-- ===== Observation & Calculation Table (Table-1) ===== -->
-        <div id="observationTableContainer">
-            <h3>Observation & Calculation Table</h3>
-
-            <table id="observationTable">
-                <thead>
-                    <tr>
-                        <th>S. No.</th>
-                        <th>Order (n)</th>
-                        <th>Distance between Screen & Grating L(cm)</th>
-                        <th>Distance of nth maxima from central maxima S(cm)</th>
-                        <th>Angle θ (deg)</th>
-                        <th>Grating Spacing d(cm)</th>
-                        <th>Wavelength λ (nm)</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-
-            <button id="addObservationBtn" disabled>Add Observation</button>
-            <button id="clearObservationBtn">Clear Table</button>
-        </div>
-
-
+<main class="layout">
+  <section class="stage card">
+    <div class="steps" id="steps">
+      <span data-s="1">1 · Add laser</span><span data-s="2">2 · Add grating</span><span data-s="3">3 · Add screen</span>
+      <span data-s="4">4 · Turn on</span><span data-s="5">5 · Set L &amp; measure S</span><span data-s="6">6 · Record</span>
     </div>
-    <!-- Add JS at the bottom of HTML file -->
-    <script src="./js/main.js"></script>
-</body>
+    <canvas id="topView" aria-label="Top view of experimental setup"></canvas>
+      <div id="rangeBox" class="hidden lrow">
+        <label class="field">Distance grating → screen, <b>L</b> (grating moves): <output id="lOut">20.0 cm</output>
+          <input type="range" id="distance" min="10" max="40" step="0.5" value="20">
+        </label>
+        <p class="hint">Tip: you can also drag the grating along the bench.</p>
+      </div>
+    <div class="screen-wrap">
+      <div class="screen-title">Screen (front view) – move mouse over the ruler to read S</div>
+      <canvas id="frontView" aria-label="Diffraction pattern on screen with ruler"></canvas>
+    </div>
+    <div id="message" class="message" role="status">&gt;&gt; Add the Laser, Grating and Screen to begin.</div>
+  </section>
 
+  <aside class="side">
+    <section class="card controls">
+      <h2>Apparatus</h2>
+      <div class="btnrow">
+        <button id="laserBtn">Laser Source</button>
+        <button id="gratingBtn">Grating</button>
+        <button id="screenBtn">Screen</button>
+      </div>
+      <label class="field">Laser colour (λ unknown to you)
+        <select id="colorSel">
+          <option value="650">Red laser</option>
+          <option value="532">Green laser</option>
+          <option value="473">Blue laser</option>
+          <option value="405">Violet laser</option>
+          <option value="random">Random (surprise me)</option>
+        </select>
+      </label>
+      <div class="btnrow">
+        <button id="turnOn" class="start" disabled>Turn On</button>
+        <button id="resetBtn" class="reset">Reset All</button>
+      </div>
+      <details>
+        <summary>Grating &amp; settings</summary>
+        <p class="hint">Grating: <b>5354 lines/cm</b> → d = 1.8678 × 10⁻⁴ cm (given constant).</p>
+        <label class="check"><input type="checkbox" id="noiseChk" checked> Realistic reading error (±0.1 cm)</label>
+        <label class="check"><input type="checkbox" id="showAnglesChk" checked> Show angles in top view</label>
+      </details>
+    </section>
+
+    <section class="card live">
+      <h2>Live readings</h2>
+      <div class="grid2">
+        <div><span class="k">L</span><span id="rdL">–</span></div>
+        <div><span class="k">Ruler (hover)</span><span id="rdHover">–</span></div>
+        <div><span class="k">Orders visible</span><span id="rdOrders">–</span></div>
+        <div><span class="k">Laser</span><span id="rdColor">–</span></div>
+      </div>
+      <button id="addObs" disabled>＋ Add Observation</button>
+    </section>
+  </aside>
+</main>
+
+<section class="card results">
+  <div class="res-head">
+    <h2>Observation &amp; Calculation Table</h2>
+    <div class="btnrow">
+      <button id="csvBtn" class="ghost">⬇ CSV</button>
+      <button id="clearBtn" class="ghost">Clear Table</button>
+    </div>
+  </div>
+  <div class="tablewrap">
+    <table id="obsTable">
+      <thead><tr>
+        <th>S.No.</th><th>L (cm)</th><th>Order n</th><th>S left (cm)</th><th>S right (cm)</th>
+        <th>S mean (cm)</th><th>θ = tan⁻¹(S/L) (°)</th><th>λ = d sinθ / n (nm)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="summary" id="summary">Add observations at different L (at least 3 recommended).</div>
+  <div class="revealrow">
+    <button id="revealBtn" class="ghost" disabled>Reveal actual wavelength</button>
+    <span id="revealOut"></span>
+  </div>
+  <h3>Graph: S vs L (slope = tan θₙ)</h3>
+  <canvas id="graph" aria-label="Graph of S versus L"></canvas>
+  <div id="graphInfo" class="hint"></div>
+</section>
+
+</div>
+
+<dialog id="helpDlg">
+  <h2>Procedure</h2>
+  <ol>
+    <li>Click <b>Laser Source</b>, <b>Grating</b> and <b>Screen</b> to place them on the optical bench.</li>
+    <li>Click <b>Turn On</b>. A central maximum with higher-order maxima appears.</li>
+    <li>Set the distance <b>L</b> with the slider (or drag the grating).</li>
+    <li>Hover over the ruler to read the distance of the 1st and 2nd order spots from the centre. Click <b>Add Observation</b> to record left &amp; right readings.</li>
+    <li>Repeat for several values of L. The table computes θ and λ; the graph gives λ from slope.</li>
+    <li>Compare the mean λ with the actual value using <b>Reveal</b>.</li>
+  </ol>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="./js/main.js"></script>
+</body>
 </html>
